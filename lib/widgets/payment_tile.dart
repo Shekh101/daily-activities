@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:daily_activities/models/payment.dart';
+import '../models/payment.dart';
 
+// One row in the payment list.
 class PaymentTile extends StatelessWidget {
   final Payment payment;
-  final VoidCallback ondelete;
+  final VoidCallback onTap;
 
   const PaymentTile({
     super.key,
     required this.payment,
-    required this.ondelete,
+    required this.onTap,
   });
 
   @override
@@ -18,24 +19,18 @@ class PaymentTile extends StatelessWidget {
         child: Icon(iconFor(payment.category)),
       ),
       title: Text(payment.title),
-      subtitle: Text(payment.category),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            formatIqd(payment.amount),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          IconButton(
-            onPressed: ondelete,
-            icon: const Icon(Icons.delete_outline),
-          ),
-        ],
+      subtitle: Text(
+          '${payment.category} · ${formatDate(payment.date)}'),
+      trailing: Text(
+        formatIqd(payment.amount),
+        style: Theme.of(context).textTheme.titleMedium,
       ),
+      onTap: onTap,
     );
   }
 }
 
+// Picks an icon for each category.
 IconData iconFor(String category) {
   switch (category) {
     case 'Generator':
@@ -46,9 +41,7 @@ IconData iconFor(String category) {
       return Icons.local_gas_station;
     case 'Repairs':
       return Icons.build;
-    case 'Health':
-      return Icons.local_hospital;
     default:
-      return Icons.payment;
+      return Icons.payments;
   }
 }
